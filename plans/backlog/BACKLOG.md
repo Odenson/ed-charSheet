@@ -242,3 +242,18 @@ character images apart by name. The owner wants character portraits saved
 with a common prefix, for example `char-image-`. That way one `.gitignore`
 pattern covers all local portraits, and the images that belong to characters
 are listed together.
+
+### B-014 — Portrait file names without a timestamp
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** improvement
+- **Area:** character portrait (upload / save)
+- **Slug:** `portrait-file-naming`
+- **Added:** 2026-12-03
+
+An uploaded portrait is saved as `data/<id>-<timestamp>.<ext>`, which puts a
+long number string in every file name (e.g. `test-char-1795757954630.jpg`).
+The owner doesn't want that number. Save the portrait under a plain name based
+on the character, and add a number only when an image with that name already
+exists. This goes with B-013 (prefixing portrait names) and could be planned
+together with it.

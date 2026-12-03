@@ -40,6 +40,7 @@ data/characters/
 data/chakka.jpg
 data/kolon.jpeg
 data/as-fem-1795429864758.jpg
+data/test-char-1795757954630.jpg
 
 # Custom-item working copy — gitignored for the same reason as data/characters/
 # (read live from the character-data branch; local copy only for dev / file://).
