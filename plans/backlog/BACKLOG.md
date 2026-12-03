@@ -211,3 +211,19 @@ one in the shape Claude Code actually writes, including subagent `.meta.json`
 files. A change in the transcript format would break the report without any
 test failing. A trimmed fixture copied from a real transcript would catch it. Built with B-008; see
 [plans/token-report-fixes/design.md](../token-report-fixes/design.md).
+
+### B-012 — Custom items keep the current taxonomy tag
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** bug
+- **Area:** custom items (save worker, CI fold)
+- **Slug:** `custom-items-taxonomy-tag`
+- **Added:** 2026-12-03
+
+Each time the CI fold copies `data/custom-items.json` from the `character-data`
+branch into `rules/custom-items.json`, it sets the `effectTaxonomy` tag back
+from v6 to v3. The save worker still creates that file with v3
+(`tools/worker/worker.js`), and the fold copies it exactly. This has broken
+two conformance tests on `dev` twice, fixed by hand in dfe4968 and eaf85f6.
+This is TAXONOMY-AUDIT T-032 (Tier 2). The owner wants it fixed permanently so
+that a fold no longer changes the tag.
