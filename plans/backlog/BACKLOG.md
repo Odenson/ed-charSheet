@@ -111,3 +111,103 @@ the same way History already lets you add or edit events without it. Today the
 Notes tab only lets you add or edit a note in edit mode. The owner wants the
 Add Note button always visible, and small edit and delete icons shown on a
 note when you hover over it, even outside edit mode. Described as a quick fix.
+
+### B-005 — Animated WebP portrait saved as a still JPEG
+
+- **Status:** 💡 idea (2026-11-27)
+- **Kind:** bug
+- **Area:** character portrait (upload / save)
+- **Slug:** `animated-webp-portrait`
+- **Added:** 2026-11-27
+
+Uploading an animated WebP (about 3.4 MB) as the character portrait in the
+local version saves it as a single JPEG that appears to be just the first
+frame, so the animation is lost. The owner expects an animated WebP portrait
+to stay animated after saving.
+
+### B-006 — Flag talent options already known as skills
+
+- **Status:** 💡 idea (2026-11-27)
+- **Kind:** improvement
+- **Area:** new-discipline modal (talent options)
+- **Slug:** `talent-skill-overlap`
+- **Added:** 2026-11-27
+
+When adding a discipline, the modal lists the optional talents to choose from,
+but a character may already have one of those abilities as a skill. Nothing in
+the list says so today, which makes it easy to miss when picking options. The
+owner wants the modal to show when a skill matching one of the optional talents
+already exists on the character.
+
+### B-007 — Talent targets for custom item effects
+
+- **Status:** 💡 idea (2026-11-27)
+- **Kind:** feature
+- **Area:** custom item create/edit modal (effects)
+- **Slug:** `item-talent-effects`
+- **Added:** 2026-11-27
+
+In the custom item create and edit modals, the effect dropdowns offer no way
+to pick a talent, so a custom item cannot modify a talent. The owner wants an
+effect on a custom item to be able to target a talent and either add to or
+reduce that talent's values.
+
+### B-008 — Token report reads the wrong session
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** bug
+- **Area:** feature workflow tooling (token usage report)
+- **Slug:** `token-report-fixes`
+- **Added:** 2026-12-03
+
+`tools/token-report.mjs` picks the most recently written session transcript in
+the project folder as the workflow's session, and none of the workflows pass
+`--session`. If another session in this project writes after the workflow
+does, the report totals the wrong session. The `custom-item-builder` report
+shows main model `n/a`, which may be an earlier sign of this. Possible fixes are
+passing the current session id from the workflows, or keeping only transcripts
+with messages after `since`. Design for this and B-009 to B-011, built as one
+feature: [plans/token-report-fixes/design.md](../token-report-fixes/design.md).
+
+### B-009 — Token pricing table out of date
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** bug
+- **Area:** feature workflow tooling (token usage report)
+- **Slug:** `token-pricing-update`
+- **Added:** 2026-12-03
+
+`tools/token-pricing.json` (dated 2026-09-25) has no entry for
+`claude-haiku-5-5`, so Haiku 5.5 use is counted but not priced and the cost
+becomes a lower bound. `claude-fable-5-2` falls back to the `claude-fable-5`
+price. The table should be checked against current list prices and missing
+models added. Built with B-008; see
+[plans/token-report-fixes/design.md](../token-report-fixes/design.md).
+
+### B-010 — Token report leads with a misleading total
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** improvement
+- **Area:** feature workflow tooling (token usage report)
+- **Slug:** `token-report-cost-focus`
+- **Added:** 2026-12-03
+
+The "Total tokens" column in `token-usage.md` is about 95% cache reads, which
+cost a tenth of normal input, so it overstates how much work a run did. The
+estimated cost column is the meaningful figure, and the report should make that
+clearer. Built with B-008; see
+[plans/token-report-fixes/design.md](../token-report-fixes/design.md).
+
+### B-011 — Token report tests use real transcript shape
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** improvement
+- **Area:** feature workflow tooling (token usage report)
+- **Slug:** `token-report-real-tests`
+- **Added:** 2026-12-03
+
+`tools/token-report.test.js` builds its own made-up transcripts and never reads
+one in the shape Claude Code actually writes, including subagent `.meta.json`
+files. A change in the transcript format would break the report without any
+test failing. A trimmed fixture copied from a real transcript would catch it. Built with B-008; see
+[plans/token-report-fixes/design.md](../token-report-fixes/design.md).
