@@ -227,3 +227,18 @@ from v6 to v3. The save worker still creates that file with v3
 two conformance tests on `dev` twice, fixed by hand in dfe4968 and eaf85f6.
 This is TAXONOMY-AUDIT T-032 (Tier 2). The owner wants it fixed permanently so
 that a fold no longer changes the tag.
+
+### B-013 — Prefix character portrait file names
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** improvement
+- **Area:** character portrait (upload / save)
+- **Slug:** `char-image-prefix`
+- **Added:** 2026-12-03
+
+Uploaded portraits are saved as `data/<id>-<timestamp>.<ext>`, next to the
+app's item images (`dagger.png`, `Backpack.png`, …), so you can't tell
+character images apart by name. The owner wants character portraits saved
+with a common prefix, for example `char-image-`. That way one `.gitignore`
+pattern covers all local portraits, and the images that belong to characters
+are listed together.
