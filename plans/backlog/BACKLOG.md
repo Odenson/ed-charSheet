@@ -211,3 +211,49 @@ one in the shape Claude Code actually writes, including subagent `.meta.json`
 files. A change in the transcript format would break the report without any
 test failing. A trimmed fixture copied from a real transcript would catch it. Built with B-008; see
 [plans/token-report-fixes/design.md](../token-report-fixes/design.md).
+
+### B-012 — Custom items keep the current taxonomy tag
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** bug
+- **Area:** custom items (save worker, CI fold)
+- **Slug:** `custom-items-taxonomy-tag`
+- **Added:** 2026-12-03
+
+Each time the CI fold copies `data/custom-items.json` from the `character-data`
+branch into `rules/custom-items.json`, it sets the `effectTaxonomy` tag back
+from v6 to v3. The save worker still creates that file with v3
+(`tools/worker/worker.js`), and the fold copies it exactly. This has broken
+two conformance tests on `dev` twice, fixed by hand in dfe4968 and eaf85f6.
+This is TAXONOMY-AUDIT T-032 (Tier 2). The owner wants it fixed permanently so
+that a fold no longer changes the tag.
+
+### B-013 — Prefix character portrait file names
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** improvement
+- **Area:** character portrait (upload / save)
+- **Slug:** `char-image-prefix`
+- **Added:** 2026-12-03
+
+Uploaded portraits are saved as `data/<id>-<timestamp>.<ext>`, next to the
+app's item images (`dagger.png`, `Backpack.png`, …), so you can't tell
+character images apart by name. The owner wants character portraits saved
+with a common prefix, for example `char-image-`. That way one `.gitignore`
+pattern covers all local portraits, and the images that belong to characters
+are listed together.
+
+### B-014 — Portrait file names without a timestamp
+
+- **Status:** 💡 idea (2026-12-03)
+- **Kind:** improvement
+- **Area:** character portrait (upload / save)
+- **Slug:** `portrait-file-naming`
+- **Added:** 2026-12-03
+
+An uploaded portrait is saved as `data/<id>-<timestamp>.<ext>`, which puts a
+long number string in every file name (e.g. `test-char-1795757954630.jpg`).
+The owner doesn't want that number. Save the portrait under a plain name based
+on the character, and add a number only when an image with that name already
+exists. This goes with B-013 (prefixing portrait names) and could be planned
+together with it.
