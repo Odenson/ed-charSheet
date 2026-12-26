@@ -1,28 +1,28 @@
 # Token usage: v2.12.0
 
-Estimated from list prices in `tools/token-pricing.json` (as of 2026-09-25); a subscription plan bills differently. Output is the larger of the recorded count and a size estimate of the text and tool calls written (transcripts under-record it), so treat it as a lower bound; hidden thinking is not visible. Cache read/write are prompt-cache tokens, billed at their own rates.
+Cost is an estimate from list prices in `tools/token-pricing.json`, and it is the headline figure because a cache read costs about a tenth of an input token; a subscription plan bills differently. Fresh tokens are input, output and cache writes. Run 1 used an earlier price table. Run 1 counted output with the old size estimate (the larger of the recorded count and an estimate from the text written).
 
 ## Total per workflow
 
-| Workflow | Runs | Input | Output | Cache read | Cache write | Total tokens | Est. cost |
+| Workflow | Runs | Est. cost | Fresh tokens | Input | Output | Cache read | Cache write |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| /release-feature | 1 | 16 | 3,316 | 1,162,531 | 173,400 | 1,339,263 | $0.959 |
-| **All workflows** | 1 | 16 | 3,316 | 1,162,531 | 173,400 | 1,339,263 | $0.959 |
+| /release-feature | 1 | $0.959 | 176,732 | 16 | 3,316 | 1,162,531 | 173,400 |
+| **All workflows** | 1 | $0.959 | 176,732 | 16 | 3,316 | 1,162,531 | 173,400 |
 
 ## Run 1: /release-feature — 2026-11-26 12:31Z
 
-Window: 2026-11-26T01:08:46.000Z → 2026-11-26T12:31:36.801Z. Main-session model(s): claude-sonnet-5-5.
+Window: 2026-11-26T01:08:46.000Z → 2026-11-26T12:31:36.801Z. Session: f208d8ed-f8d4-4567-bb89-0a118e3a40bf. Main-session model(s): claude-sonnet-5-5.
 
 ### By model (mode)
 
-| Model | Input | Output | Cache read | Cache write | Total tokens | Est. cost |
+| Model | Est. cost | Fresh tokens | Input | Output | Cache read | Cache write |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| claude-sonnet-5-5 | 16 | 3,316 | 1,162,531 | 173,400 | 1,339,263 | $0.959 |
+| claude-sonnet-5-5 | $0.959 | 176,732 | 16 | 3,316 | 1,162,531 | 173,400 |
 
 ### By participant
 
-| Participant | Spawns | Input | Output | Cache read | Cache write | Total tokens | Est. cost |
+| Participant | Spawns | Est. cost | Fresh tokens | Input | Output | Cache read | Cache write |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| orchestrator | 1 | 16 | 3,316 | 1,162,531 | 173,400 | 1,339,263 | $0.959 |
-| **Workflow total** |  | 16 | 3,316 | 1,162,531 | 173,400 | 1,339,263 | $0.959 |
+| orchestrator | 1 | $0.959 | 176,732 | 16 | 3,316 | 1,162,531 | 173,400 |
+| **Workflow total** |  | $0.959 | 176,732 | 16 | 3,316 | 1,162,531 | 173,400 |
 

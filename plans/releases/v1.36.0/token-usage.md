@@ -1,28 +1,28 @@
 # Token usage: v1.36.0
 
-Estimated from list prices in `tools/token-pricing.json` (as of 2026-09-25); a subscription plan bills differently. Output is the larger of the recorded count and a size estimate of the text and tool calls written (transcripts under-record it), so treat it as a lower bound; hidden thinking is not visible. Cache read/write are prompt-cache tokens, billed at their own rates.
+Cost is an estimate from list prices in `tools/token-pricing.json`, and it is the headline figure because a cache read costs about a tenth of an input token; a subscription plan bills differently. Fresh tokens are input, output and cache writes. Run 1 used an earlier price table. Run 1 counted output with the old size estimate (the larger of the recorded count and an estimate from the text written).
 
 ## Total per workflow
 
-| Workflow | Runs | Input | Output | Cache read | Cache write | Total tokens | Est. cost |
+| Workflow | Runs | Est. cost | Fresh tokens | Input | Output | Cache read | Cache write |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| /release-feature | 1 | 14 | 2,137 | 861,650 | 6,213 | 870,014 | $0.219 |
-| **All workflows** | 1 | 14 | 2,137 | 861,650 | 6,213 | 870,014 | $0.219 |
+| /release-feature | 1 | $0.219 | 8,364 | 14 | 2,137 | 861,650 | 6,213 |
+| **All workflows** | 1 | $0.219 | 8,364 | 14 | 2,137 | 861,650 | 6,213 |
 
 ## Run 1: /release-feature — 2026-11-15 00:40Z
 
-Window: 2026-11-15T00:38:56.000Z → 2026-11-15T00:40:09.817Z. Main-session model(s): claude-sonnet-5-5.
+Window: 2026-11-15T00:38:56.000Z → 2026-11-15T00:40:09.817Z. Session: a361c47b-439b-4e58-8542-4f0394ce9506. Main-session model(s): claude-sonnet-5-5.
 
 ### By model (mode)
 
-| Model | Input | Output | Cache read | Cache write | Total tokens | Est. cost |
+| Model | Est. cost | Fresh tokens | Input | Output | Cache read | Cache write |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| claude-sonnet-5-5 | 14 | 2,137 | 861,650 | 6,213 | 870,014 | $0.219 |
+| claude-sonnet-5-5 | $0.219 | 8,364 | 14 | 2,137 | 861,650 | 6,213 |
 
 ### By participant
 
-| Participant | Spawns | Input | Output | Cache read | Cache write | Total tokens | Est. cost |
+| Participant | Spawns | Est. cost | Fresh tokens | Input | Output | Cache read | Cache write |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| orchestrator | 1 | 14 | 2,137 | 861,650 | 6,213 | 870,014 | $0.219 |
-| **Workflow total** |  | 14 | 2,137 | 861,650 | 6,213 | 870,014 | $0.219 |
+| orchestrator | 1 | $0.219 | 8,364 | 14 | 2,137 | 861,650 | 6,213 |
+| **Workflow total** |  | $0.219 | 8,364 | 14 | 2,137 | 861,650 | 6,213 |
 
