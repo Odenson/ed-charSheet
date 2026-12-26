@@ -1,0 +1,80 @@
+{
+  "schema": "ed-token-usage/1",
+  "runs": [
+    {
+      "workflow": "new-feature",
+      "since": "2026-12-26T11:26:22.000Z",
+      "until": "2026-12-26T11:36:26.259Z",
+      "finished": "2026-12-26T11:36:26.259Z",
+      "session": "6a94f081-63fb-4fd7-92ae-f105b53691d8",
+      "mainModels": [
+        "claude-sonnet-5-6"
+      ],
+      "note": "",
+      "total": {
+        "tokens": {
+          "input": 100,
+          "output": 54368,
+          "cacheRead": 4412413,
+          "cacheWrite": 295573
+        },
+        "cost": 2.3153010999999992,
+        "messages": 42,
+        "spawns": 0,
+        "unpriced": false
+      },
+      "byAgent": {
+        "orchestrator": {
+          "tokens": {
+            "input": 56,
+            "output": 10725,
+            "cacheRead": 3185856,
+            "cacheWrite": 100004
+          },
+          "cost": 1.1445492,
+          "messages": 21,
+          "spawns": 1,
+          "unpriced": false
+        },
+        "feature-plan-reviewer": {
+          "tokens": {
+            "input": 18,
+            "output": 16188,
+            "cacheRead": 513326,
+            "cacheWrite": 95179
+          },
+          "cost": 0.5025286999999999,
+          "messages": 9,
+          "spawns": 1,
+          "unpriced": false
+        },
+        "feature-planner": {
+          "tokens": {
+            "input": 26,
+            "output": 27455,
+            "cacheRead": 713231,
+            "cacheWrite": 100390
+          },
+          "cost": 0.6682232,
+          "messages": 12,
+          "spawns": 1,
+          "unpriced": false
+        }
+      },
+      "byModel": {
+        "claude-sonnet-5-6": {
+          "tokens": {
+            "input": 100,
+            "output": 54368,
+            "cacheRead": 4412413,
+            "cacheWrite": 295573
+          },
+          "cost": 2.3153010999999992,
+          "messages": 42,
+          "spawns": 0,
+          "unpriced": false
+        }
+      }
+    }
+  ]
+}
