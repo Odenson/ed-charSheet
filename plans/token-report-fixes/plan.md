@@ -1,5 +1,5 @@
 ---
-status: draft
+status: building
 ---
 # Delivery Plan: Token report reads the wrong session (token-report-fixes)
 

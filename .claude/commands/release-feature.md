@@ -130,13 +130,15 @@ only with the owner's say-so.
    ```bash
    node tools/token-report.mjs --workflow release-feature --since <since> --dir plans/<slug>   # or plans/releases/v<X.Y.Z>
    ```
+   If the report stops with a session error, re-run it with `--session <id>` from
+   the list it prints.
 2. Commit `token-usage.md` and `token-usage.json` by explicit path
    (`docs(release): token usage report v<X.Y.Z>`, with the attribution trailer) and
    `git push origin dev`. This is the only commit after the sync; `dev` ends one
    docs commit ahead of `main`, which the next release folds in.
 3. Report.
 
-Tell the owner (include the token total and estimated cost from step 1): the version, the PR URL and merge commit, the plans now marked
+Tell the owner (include the estimated cost, fresh tokens and cache-read tokens from step 1): the version, the PR URL and merge commit, the plans now marked
 `shipped: v<X.Y.Z>`, the backlog items now `🚀 released v<X.Y.Z>`, any warnings they accepted, whether `dev` and `main` are in
 sync, and the production deploy run (`gh run list --branch main --limit 1`). Repeat
 the worker-redeploy reminder if it applied.

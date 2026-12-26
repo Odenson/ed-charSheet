@@ -212,8 +212,10 @@ and every subagent transcript since then):
 node tools/token-report.mjs --workflow new-feature --since <since> --dir plans/<slug>
 ```
 
-It writes `plans/<slug>/token-usage.{md,json}`; add its one-line result (tokens
-and estimated cost) to the summary. The figures are an estimate; see
+If the report stops with a session error, re-run it with `--session <id>` from
+the list it prints.
+It writes `plans/<slug>/token-usage.{md,json}`; add its one-line result (estimated
+cost, fresh tokens and cache-read tokens) to the summary. The figures are an estimate; see
 [docs/FEATURE-WORKFLOW.md](../../docs/FEATURE-WORKFLOW.md) "Token usage report".
 
 Point them at `plans/<slug>/{tickets.md, rules.md, plan.md, qa-log.md, review.md,

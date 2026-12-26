@@ -60,3 +60,7 @@ _Note for planning: D3 says "all 44 existing report folders"; there are 45 today
 **Q:** Anything else to add before I write the tickets?
 **A:** (voice) "There is nothing more to add. Please run the design and complete all the tickets."
 Read as: write the tickets and run planning. Nothing is built by /new-feature.
+
+## 2026-12-26T11:46:17Z — asked by dev-lead
+**Q:** Approve the token-report fixture (5 files, 40,076 bytes; leak check passed; real timestamps, original uuid/toolu ids, model/agent/tool names, one report call) for the public repo?
+**A:** (voice, after asking the implications) "No, it's all fine. Approve the fixture."

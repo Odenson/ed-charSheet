@@ -191,15 +191,32 @@ edits are `data/changelog.json`, plan `shipped:` lines and the token-usage repor
 ## Token usage report
 
 Each workflow ends by running `tools/token-report.mjs` with the start time it
-recorded in its first step. The tool reads the Claude Code session transcript
-(the most recently written one, or `--session <id>`) and the subagent transcripts
-beside it, totals every assistant message at or after the start time, and records
-one run in the feature folder:
+recorded in its first step. The tool reads the Claude Code session transcript and
+the subagent transcripts beside it, totals every assistant message in the window
+(`--since` up to but not including `--until`, default now), and records one run in
+the feature folder.
+
+**Which session.** In this order:
+
+1. `--session <id>`.
+2. The `CLAUDE_CODE_SESSION_ID` environment variable, if that transcript exists.
+3. The one transcript with a message in the window that shows this run: its own
+   report call (same workflow and `--since`), or the workflow being started (typed
+   command or Skill call) from 30 minutes before the window.
+
+No match, several matches, or a session with no message in the window stops the
+report with exit code 2: it lists the candidates and writes nothing. Re-run with
+`--session <id>`. A session is never picked because it is the newest or largest.
 
 | File | Content |
 |---|---|
 | `token-usage.json` | one record per workflow run (the source; re-running the same window replaces it) |
-| `token-usage.md` | rendered: **total per workflow**, then per run a **by-model (mode)** table and a **by-participant** table (orchestrator and each subagent type, with spawn counts); columns Input, Output, Cache read, Cache write, Total tokens, Est. cost |
+| `token-usage.md` | rendered: **total per workflow**, then per run a **by-model (mode)** table and a **by-participant** table (orchestrator and each subagent type); columns Est. cost, Fresh tokens (input + output + cache write), Input, Output, Cache read, Cache write |
+
+**Spawns and continuations.** A subagent counts as a spawn in the window that
+holds its first message. Each `SendMessage` to an existing subagent counts as a
+continuation, shown in its own column when a run has any. A subagent with no type
+is labelled `fork` or by its description, and a nested one gets `(depth N)`.
 
 Where it lands: `/new-feature` and `/build-feature` write `plans/<slug>/` (the
 build commits and pushes it as a follow-up to `dev`; `/new-feature` leaves it on
@@ -208,14 +225,29 @@ when given a slug, else `plans/releases/vX.Y.Z/`, and commits and pushes it to
 `dev` as the last step. Runs accumulate in the same files, so a feature's folder
 shows plan, build and release cost together.
 
-Cost is an **estimate**: tokens per message times the list prices in
-`tools/token-pricing.json` (per model; cache writes at 5m/1h rates; fast mode
-doubled where it applies). Update that file when rates change; an unlisted model is
-counted but not priced and the cost is then flagged as a lower bound. Output
-tokens are the larger of the recorded count and a size estimate of what was
-written, because transcripts under-record them; hidden thinking is not visible, so
-output is a lower bound. A subscription plan bills differently from the API list
-price. Tests: `tools/token-report.test.js`.
+**Cost** is an **estimate** and the headline figure: tokens per message times the
+list prices in `tools/token-pricing.json` (per model; cache writes at 5m/1h
+rates; a higher rate for long prompts and for fast mode where a model has one). A
+subscription plan bills differently from the API list price. Output is the
+recorded count; a message cut off before finishing is estimated from its size.
+
+The report names these, on stderr and in `token-usage.md`:
+
+- **Borrowed price:** a model with no entry uses the same family's closest older
+  one, so the estimate may be high or low.
+- **Unpriced model:** no older entry; the cost is a lower bound (`≥`).
+- **Stale prices:** the price date is more than 90 days before the end of the
+  window. Update the table and its `asOf`.
+- **Format warnings:** a transcript no longer has the shape the tool reads. The
+  report is still written; treat its figures with care.
+
+`node tools/token-report.mjs --rerender <dir>` rebuilds `token-usage.md` from the
+stored `token-usage.json` without reading transcripts or changing the JSON.
+
+Tests: `tools/token-report.test.js`, which includes a cleaned real-session fixture
+(made by `tools/token-fixture-clean.mjs`; any change to the fixture needs owner
+review, as the repo is public) and a format check on this machine's newest
+transcript.
 
 ## Plan status
 

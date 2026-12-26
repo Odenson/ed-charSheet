@@ -156,7 +156,7 @@ reduce that talent's values.
 
 ### B-008 — Token report reads the wrong session
 
-- **Status:** 📋 planned (2026-12-26)
+- **Status:** 🔨 building (2026-12-26)
 - **Kind:** bug
 - **Area:** feature workflow tooling (token usage report)
 - **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)
@@ -173,7 +173,7 @@ feature: [plans/token-report-fixes/design.md](../token-report-fixes/design.md).
 
 ### B-009 — Token pricing table out of date
 
-- **Status:** 📋 planned (2026-12-26)
+- **Status:** 🔨 building (2026-12-26)
 - **Kind:** bug
 - **Area:** feature workflow tooling (token usage report)
 - **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)
@@ -188,7 +188,7 @@ models added. Built with B-008; see
 
 ### B-010 — Token report leads with a misleading total
 
-- **Status:** 📋 planned (2026-12-26)
+- **Status:** 🔨 building (2026-12-26)
 - **Kind:** improvement
 - **Area:** feature workflow tooling (token usage report)
 - **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)
@@ -202,7 +202,7 @@ clearer. Built with B-008; see
 
 ### B-011 — Token report tests use real transcript shape
 
-- **Status:** 📋 planned (2026-12-26)
+- **Status:** 🔨 building (2026-12-26)
 - **Kind:** improvement
 - **Area:** feature workflow tooling (token usage report)
 - **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)

@@ -220,6 +220,8 @@ Record what was applied and what was deferred in `build-log.md`.
    git push origin dev
    ```
 
+   If the report stops with a session error, re-run it with `--session <id>` from
+   the list it prints.
    It totals the main session and every subagent transcript since `<since>`
    (an earlier `/new-feature` run in the same folder keeps its own section).
 8. **Report to the user.** The final message must contain, in full and inline
