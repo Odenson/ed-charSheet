@@ -25,6 +25,13 @@ Rules and flow reference: [docs/FEATURE-WORKFLOW.md](../../docs/FEATURE-WORKFLOW
   confirm it rather than re-asking what it already says. If the id is missing or
   its **Status** is anything other than `💡 idea` (already planned, in progress,
   released, parked or dropped), tell the owner and ask how to proceed.
+- **Item group.** Every backlog item whose `- **Slug:**` line names the same
+  `<slug>` is built as this one feature. Read all their blurbs as opening
+  context, name the feature from the picked item, and apply every backlog edit
+  in this command (slug link, Status) to **each** item in the group. Leave
+  items that are released, parked or dropped untouched; if another item in the
+  group is past `💡 idea`, tell the owner and ask how to proceed. Tell the owner
+  which ids are in the group.
 - **Backlog format.** Items are `### B-NNN — <title>` blocks with
   `- **Field:** value` lines (Status, Kind, Area, Slug, Added) and the blurb
   below; the file's header defines the format and the Status lifecycle. Edit
@@ -91,7 +98,7 @@ When the interview is done, write `tickets.md`:
 ```markdown
 # Feature: <name> (<slug>)
 
-Backlog: B-NNN   <!-- only when the feature came from the backlog -->
+Backlog: B-NNN[, B-NNN]   <!-- only when the feature came from the backlog; every id in the group -->
 
 ## Summary
 <2-4 sentence description of the feature and the problem it solves>
@@ -194,8 +201,8 @@ Summarize in chat:
 `plan.md` carries `status: draft` frontmatter (written by the planner); you leave
 it as `draft` — the owner moves it on by running `/build-feature`.
 
-If the feature came from a backlog item, set its Status line to
-`- **Status:** 📋 planned (<today>)` — unless a Tier-1 ticket is still
+If the feature came from the backlog, set the Status line of every item in the
+group to `- **Status:** 📋 planned (<today>)` — unless a Tier-1 ticket is still
 `BLOCKED`, in which case leave it at `📝 planning` and say so in the summary.
 
 **Token report.** Run, with the `<since>` from Setup (it totals the main session

@@ -39,9 +39,12 @@ stands: no commit or push without the user's explicit permission.
   `- **Slug:**` line gives the slug. If the Slug line has no link, or the Status
   is `💡 idea` or `📝 planning`, it has not been planned — tell the owner to run
   (or finish) `/new-feature B-NNN` first and stop.
-- **Backlog item.** Whether you were given an id or a slug, the backlog item
-  whose Slug line links `[plans/<slug>/]` (if any) is this feature's item; you
-  update its `- **Status:**` line in place in Phase 0 and Phase 6.
+- **Backlog items.** Whether you were given an id or a slug, **every** backlog
+  item whose Slug line names `<slug>` (if any) belongs to this feature, except
+  items that are released, parked or dropped. If one lacks the
+  `[plans/<slug>/]` link, add it (`tools/release.mjs` only sees linked items).
+  You update the `- **Status:**` line of each of them in place in Phase 0 and
+  Phase 6.
   If empty or
   it does not resolve to a folder, list the `plans/` subfolders that contain a
   `plan.md` and ask the user which to build. Confirm the slug before proceeding.
@@ -77,7 +80,8 @@ Load the **ed-change-guardrail** skill. Read the feature folder
 Start `build-log.md` (or append a new run section) recording the slug, the
 alignment outcome, and the date. Set `status: building` in `plan.md`'s
 frontmatter once alignment passes (add the frontmatter if it is missing), and
-set the backlog item's Status line to `- **Status:** 🔨 building (<today>)`.
+set the Status line of each of the feature's backlog items to
+`- **Status:** 🔨 building (<today>)`.
 
 ## Reusing subagents (saves tokens)
 
@@ -194,7 +198,7 @@ Record what was applied and what was deferred in `build-log.md`.
    attribution trailer from your session's attribution instructions.
 4. **Update plan and backlog status.** In `plan.md` frontmatter set
    `status: implemented` and `shipped: unreleased` (the release version is filled
-   in later). If the feature has a backlog item, set its Status line to
+   in later). If the feature has backlog items, set the Status line of each to
    `- **Status:** 🧪 testing (<today>)`. Stage `plan.md` and
    `plans/backlog/BACKLOG.md` in the feature commit (the backlog file is
    docs-only; if it also holds other uncommitted backlog edits, such as the

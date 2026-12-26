@@ -57,6 +57,9 @@ slug), reads the blurb as its opening context, and links the Slug line to
 `plans/<slug>/`. That link lets `/build-feature B-NNN` and
 `/release-feature B-NNN` resolve the id to the slug.
 
+Items that share a slug are one **group**, built as one feature: the workflow
+links all of them to `plans/<slug>/` and moves their Status lines together.
+
 Each item's **Status** line tracks where it is, rewritten in place with the
 date it was set:
 

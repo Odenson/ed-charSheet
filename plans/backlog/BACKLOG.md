@@ -35,6 +35,8 @@ When `/new-feature` picks an item up it links the slug to its folder:
 the feature.
 
 The slug is a 2–4 word kebab-case folder name (e.g. `talent-details-modal`).
+Items to be built as one feature share a slug; the workflow links them all to
+the same folder and moves their statuses together.
 
 ## Status lifecycle
 
@@ -154,10 +156,10 @@ reduce that talent's values.
 
 ### B-008 — Token report reads the wrong session
 
-- **Status:** 💡 idea (2026-12-03)
+- **Status:** 📋 planned (2026-12-26)
 - **Kind:** bug
 - **Area:** feature workflow tooling (token usage report)
-- **Slug:** `token-report-fixes`
+- **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)
 - **Added:** 2026-12-03
 
 `tools/token-report.mjs` picks the most recently written session transcript in
@@ -171,10 +173,10 @@ feature: [plans/token-report-fixes/design.md](../token-report-fixes/design.md).
 
 ### B-009 — Token pricing table out of date
 
-- **Status:** 💡 idea (2026-12-03)
+- **Status:** 📋 planned (2026-12-26)
 - **Kind:** bug
 - **Area:** feature workflow tooling (token usage report)
-- **Slug:** `token-pricing-update`
+- **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)
 - **Added:** 2026-12-03
 
 `tools/token-pricing.json` (dated 2026-09-25) has no entry for
@@ -186,10 +188,10 @@ models added. Built with B-008; see
 
 ### B-010 — Token report leads with a misleading total
 
-- **Status:** 💡 idea (2026-12-03)
+- **Status:** 📋 planned (2026-12-26)
 - **Kind:** improvement
 - **Area:** feature workflow tooling (token usage report)
-- **Slug:** `token-report-cost-focus`
+- **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)
 - **Added:** 2026-12-03
 
 The "Total tokens" column in `token-usage.md` is about 95% cache reads, which
@@ -200,10 +202,10 @@ clearer. Built with B-008; see
 
 ### B-011 — Token report tests use real transcript shape
 
-- **Status:** 💡 idea (2026-12-03)
+- **Status:** 📋 planned (2026-12-26)
 - **Kind:** improvement
 - **Area:** feature workflow tooling (token usage report)
-- **Slug:** `token-report-real-tests`
+- **Slug:** `token-report-fixes` → [plans/token-report-fixes/](../token-report-fixes/)
 - **Added:** 2026-12-03
 
 `tools/token-report.test.js` builds its own made-up transcripts and never reads
@@ -222,11 +224,13 @@ test failing. A trimmed fixture copied from a real transcript would catch it. Bu
 
 Each time the CI fold copies `data/custom-items.json` from the `character-data`
 branch into `rules/custom-items.json`, it sets the `effectTaxonomy` tag back
-from v6 to v3. The save worker still creates that file with v3
-(`tools/worker/worker.js`), and the fold copies it exactly. This has broken
-two conformance tests on `dev` twice, fixed by hand in dfe4968 and eaf85f6.
-This is TAXONOMY-AUDIT T-032 (Tier 2). The owner wants it fixed permanently so
-that a fold no longer changes the tag.
+from v6 to v3. The existing file on `character-data` still carries v3, and the
+fold copies it exactly. The save worker source (`tools/worker/worker.js`) now
+creates a new file with v6, but that does not change a file that already exists;
+the deployed worker version has not been checked. This has broken two
+conformance tests on `dev` twice, fixed by hand in dfe4968 and eaf85f6. This is
+TAXONOMY-AUDIT T-032 (Tier 2). The owner wants it fixed permanently so that a
+fold no longer changes the tag.
 
 ### B-013 — Prefix character portrait file names
 

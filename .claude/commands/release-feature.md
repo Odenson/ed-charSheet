@@ -20,8 +20,9 @@ dev → main"), automated. Flow reference:
   `plans/PLAN-<SLUG>.md`), or a backlog id `B-NNN`: resolve it to the slug from
   the `→ [plans/<slug>/]` link on the item's `- **Slug:**` line in
   [plans/backlog/BACKLOG.md](../../plans/backlog/BACKLOG.md); stop and report if
-  the Slug line has no link or the item's Status is not `🧪 testing` (not yet
-  built, or already released).
+  the Slug line has no link. All items linking the same folder are one group:
+  stop if the named item is released, parked or dropped, or if no item in the
+  group is `🧪 testing` (not yet built).
   - **With a slug:** that feature is the release **headline**. Its plan must be
     `status: implemented` and `shipped: unreleased` (built, owner-tested).
   - **Without a slug:** a **full release** of everything unreleased.
@@ -75,7 +76,9 @@ fails:
 4. Ask the owner **once** (AskUserQuestion) with the full picture in the question:
    version and bump, headline (slug or "full release"), the summary, every change
    line, the plans that will be marked `shipped`, the backlog items (`B-NNN`)
-   that will be marked shipped, any warnings, and the worker
+   that will be marked shipped (every item linked to a shipping plan; flag any
+   whose Status is not `🧪 testing`, including parked or dropped ones, because
+   `release.mjs` marks those too), any warnings, and the worker
    reminder. Options: **Proceed** / **Change version** / **Edit summary** /
    **Cancel**. Apply a requested change and ask again only for what changed; on
    Cancel stop with nothing modified.
