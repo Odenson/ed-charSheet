@@ -204,14 +204,15 @@ the feature folder.
    report call (same workflow and `--since`), or the workflow being started (typed
    command or Skill call) from 30 minutes before the window.
 
-No match, several matches, or a session with no message in the window stops the
-report with exit code 2: it lists the candidates and writes nothing. Re-run with
-`--session <id>`. A session is never picked because it is the newest or largest.
+No match, several matches, a `--session` id with no transcript, or a session with
+no message in the window stops the report with exit code 2 and writes nothing.
+When matching fails it lists the candidate sessions; re-run with `--session <id>`.
+ A session is never picked because it is the newest or largest.
 
 | File | Content |
 |---|---|
-| `token-usage.json` | one record per workflow run (the source; re-running the same window replaces it) |
-| `token-usage.md` | rendered: **total per workflow**, then per run a **by-model (mode)** table and a **by-participant** table (orchestrator and each subagent type); columns Est. cost, Fresh tokens (input + output + cache write), Input, Output, Cache read, Cache write |
+| `token-usage.json` | one record per workflow run (the source; re-running with the same workflow and `--since` replaces it) |
+| `token-usage.md` | rendered: **total per workflow**, then per run a **by-model (mode)** table and a **by-participant** table (orchestrator and each subagent type, with spawn counts); columns Est. cost, Fresh tokens (input + output + cache write), Input, Output, Cache read, Cache write |
 
 **Spawns and continuations.** A subagent counts as a spawn in the window that
 holds its first message. Each `SendMessage` to an existing subagent counts as a
@@ -246,8 +247,8 @@ stored `token-usage.json` without reading transcripts or changing the JSON.
 
 Tests: `tools/token-report.test.js`, which includes a cleaned real-session fixture
 (made by `tools/token-fixture-clean.mjs`; any change to the fixture needs owner
-review, as the repo is public) and a format check on this machine's newest
-transcript.
+review, as the repo is public) and a format check on the newest local transcript of
+this repo (skipped when there is none).
 
 ## Plan status
 

@@ -233,7 +233,7 @@ Record what was applied and what was deferred in `build-log.md`.
    ("No UI changes — nothing to test manually"). Then: the commit SHA, tests
    added, gate result, decisions recorded, deferred doc edits, and the
    feature-folder artifacts (`spec.md`, `test-plan.md`, `build-log.md`, updated
-   `qa-log.md`). Include the token line from step 7 (total tokens and estimated cost, with the
+   `qa-log.md`). Include the token line from step 7 (estimated cost, fresh tokens and cache-read tokens, with the
 per-participant breakdown pointer to `token-usage.md`). Tell the owner to test on
 `dev` and run `/release-feature` when satisfied.
 

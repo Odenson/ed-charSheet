@@ -57,3 +57,25 @@ Sonnet 5.5 total `2 + 10 + 0.2 + 2.5 + 4`; the official cache-read price is 0.10
 TESTER_UPDATED: the tester corrected the Sonnet 5.5 assertion to 0.10.
 Gate: `node --test tools/token-report.test.js` 57 of 57; `npm test` 2658 of 2658. Committed;
 not pushed. I9 is left to the orchestrator.
+
+### Dev Lead review (Phase 4)
+- Read the full diff of 2248648. No findings. Tester tests and fixture unchanged since snapshot/approval.
+- longPrompt (Haiku 5.5 tiers) has no test; checked by reading messageCost.
+- Doc sync (design-agent): applied D1-D4 (build-feature.md token wording; FEATURE-WORKFLOW.md
+  exit 2, run replacement, spawn counts, live check). None deferred; no Tier-1/2.
+
+### Handoff to owner
+Gate: `npm test` 2658/2658. Fixture and tester tests match the approved/snapshot copies.
+
+GUARDRAILS PR checklist:
+- [x] No Tier-1 invariant changed (tools, docs and workflow commands only)
+- [x] Overview viewport fit: N/A, no UI change
+- [x] Placeholder pills: N/A
+- [x] Light/dark and modals: N/A
+- [x] UI kit: N/A (UI-kit check runs in `npm test`, green)
+- [x] Taxonomy change: N/A
+- [x] Asset/fetch paths: N/A
+
+To review: Haiku 5.5 is priced by prompt length (no test covers it; spot-checked); corrected
+prices (Sonnet 5.5 cache read 0.10, Fable 5 cache read 1, Opus 4.0 15/75); "closest older" read as
+same family; fork subagent shape unverified.
