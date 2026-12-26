@@ -1,0 +1,56 @@
+{
+  "schema": "ed-token-usage/1",
+  "runs": [
+    {
+      "workflow": "release-feature",
+      "since": "2026-12-26T11:04:40.000Z",
+      "until": "2026-12-26T11:09:08.477Z",
+      "finished": "2026-12-26T11:09:08.477Z",
+      "session": "f90a728c-7a50-4bde-bc5a-c0d508da34d2",
+      "mainModels": [
+        "claude-sonnet-5-6"
+      ],
+      "note": "",
+      "total": {
+        "tokens": {
+          "input": 22,
+          "output": 4291,
+          "cacheRead": 1102834,
+          "cacheWrite": 18075
+        },
+        "cost": 0.33582080000000003,
+        "messages": 10,
+        "spawns": 0,
+        "unpriced": false
+      },
+      "byAgent": {
+        "orchestrator": {
+          "tokens": {
+            "input": 22,
+            "output": 4291,
+            "cacheRead": 1102834,
+            "cacheWrite": 18075
+          },
+          "cost": 0.33582080000000003,
+          "messages": 10,
+          "spawns": 1,
+          "unpriced": false
+        }
+      },
+      "byModel": {
+        "claude-sonnet-5-6": {
+          "tokens": {
+            "input": 22,
+            "output": 4291,
+            "cacheRead": 1102834,
+            "cacheWrite": 18075
+          },
+          "cost": 0.33582080000000003,
+          "messages": 10,
+          "spawns": 0,
+          "unpriced": false
+        }
+      }
+    }
+  ]
+}
